@@ -41,10 +41,19 @@ The skill cannot grant itself permission. If the host cannot persist a required 
 that action into an already-authorized supervisor when possible. Otherwise state that unattended
 delivery is unsupported and record exactly which action still requires reapproval.
 
-Finish with a cold permission proof: let the task become idle, send a realistic unique ring, open
-and read its referenced payload, and write its normal receipt or state when the integration uses
-one. Passing means the exact ring opens a visible turn and the receive path completes without a new
-human permission prompt. Record the approved scopes and any limitation in the integration's durable
+Finish with an after-idle proof:
+
+1. Record the target task and its host-reported state before sending, without selecting it.
+   An idle task can still be loaded. Claim an unloaded wake only if the host showed it was unloaded.
+2. Send one ring with a fresh ID. Verify that ID opens one turn in the target, the recipient
+   reads the referenced payload, and the normal receive path finishes without a new human prompt.
+3. If the integration records acknowledgements, match the recipient and ring ID in its receipt
+   store. When there are alternative stores, a match in either counts; a silent observer is not
+   proof of loss. Report a missing receipt separately from a missing turn.
+4. Test focus separately: type in another chat or app during delivery. Check that input stayed
+   at the original caret without a focus switch. If nobody observed focus, report it as untested.
+
+Record the approved scopes and any limitation in the integration's durable
 runbook. Re-run the preflight when the adapter, task identity, paths, host version, or permission
 profile changes.
 
